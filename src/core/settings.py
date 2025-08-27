@@ -1,0 +1,18 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    DATABASE_URL: str = ""
+
+    JWT_SECRET_KEY: str = ""
+    JWT_EXP: int = 20
+    JWT_ALG: str = "HS256"
+
+
+settings = Settings()
