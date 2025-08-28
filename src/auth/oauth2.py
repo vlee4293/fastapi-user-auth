@@ -9,6 +9,7 @@ from starlette import status
 
 from src.core.settings import settings
 from src.auth.schemas import TokenPayload
+from src.users.models import User
 from src.users.service import get_users_service, UserService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -48,5 +49,12 @@ async def get_current_user(
     user = await user_service.get_user_by_name(token_data.username)
     if user is None:
         raise credentials_exc
+
+    return user
+
+
+async def get_current_superuser(user: User = Depends(get_current_user)):
+    if not user.is_superuser:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED)
 
     return user

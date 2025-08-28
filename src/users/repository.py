@@ -1,5 +1,5 @@
 from fastapi import Depends
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,6 +27,10 @@ class UserRepository:
         user = result.scalar_one_or_none()
         if user:
             return user
+
+    async def delete_user(self, id: int):
+        stmt = delete(User).where(User.id == id)
+        await self.db.execute(stmt)
 
 
 def get_user_repository(db: AsyncSession = Depends(get_db)):

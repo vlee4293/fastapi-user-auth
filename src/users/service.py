@@ -18,6 +18,10 @@ class UserService:
     async def get_user_by_name(self, username: str) -> User | None:
         return await self.repo.get_user_by_name(username)
 
+    async def delete_user(self, id: int):
+        await self.repo.delete_user(id)
+        await self.repo.db.commit()
+
 
 def get_users_service(repo: UserRepository = Depends(get_user_repository)):
     return UserService(repo)
